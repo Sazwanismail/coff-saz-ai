@@ -1,0 +1,337 @@
+https://cloudworkstations.devSovereign Endpoint
+API_URL="http://localhost:9000/v1/identity/verify"
+
+echo "📡 Transferring secure identity payload to verification gateway..." # Send verification transaction loaded with system profile metrics curl -X POST "${API_URL}"
+-H "Content-Type: application/json"
+-d '{
+"name": "MUHAMAD SAZWAN BIN ISMAIL",
+"ic_number": "961022-02-5739",
+"tier": "TIER-1",
+"participant_id": "END-MYS-SAZWAN-96-0425",
+"zero_trust_key": "ZTA-2026-MY-07B3",
+"digital_identity_key": "MSI-2026-07734",
+"verification_status": "SGAE 2.0 VERIFIED",
+"hash_id": "32D8A53CC4C299E60424C0D0E96D3B06575D51",
+"verification_url": "https://cloudworkstations.dev"
+}'
+
+echo -e "\n\n✅ Transaction processing request completed successfully."✅ **Success! Secure files have been committed to the `fix/remove-sensitive-data` branch.**
+
+## What was just created:
+
+1. **Fairbase/Muhamad sazwan bin ismail/Firebase/Tier-1 sazwan ismail** — Replaced with secure template (no PII/credentials)
+2. **.env.example** — Environment variable template (DO NOT commit real `.env`)
+3. **docs/SECURITY.md** — Complete security guidelines and best practices
+
+## Next Steps:
+
+### 1. **Open a Pull Request** 
+Visit: https://github.com/Sazwan96/Sazwanjahat/compare/main...fix/remove-sensitive-data?expand=1
+
+Add this description:
+```
+# Security: Remove PII and Credentials
+
+This PR removes all sensitive personal data and cryptographic keys that should never be in git.
+
+## Changes
+- ✅ Removed hardcoded PII (names, ID numbers)
+- ✅ Removed credential-like values (keys, tokens)
+- ✅ Added secure templates with best practices
+- ✅ Added SECURITY.md with guidelines
+
+## Required Actions
+- [ ] Merge this PR
+- [ ] Purge git history (git-filter-repo/BFG)
+- [ ] Rotate compromised credentials
+- [ ] All developers reclone the repository
+```
+
+### 2. **Purge Git History** (CRITICAL - if data was real)
+```bash
+pip install git-filter-repo
+
+git clone --mirror git@github.com:Sazwan96/Sazwanjahat.git
+cd Sazwanjahat.git
+
+git filter-repo --invert-paths \
+  --path "Fairbase/Muhamad sazwan bin ismail/Firebase/Tier-1 sazwan ismail" \
+  --path "Fairbase/Firebase/Tachnical lead for AI Sovereignty"
+
+git push --force origin --all
+git push --force origin --tags
+```
+
+### 3. **Rotate All Credentials** (if real)
+- Disable: `ZTA-2026-MY-07B3` and `MSI-2026-07734`
+- Issue new keys
+- Update secret manager / GitHub Secrets
+
+### 4. **Notify Team**
+Tell all developers to reclone after the force-push:
+```bash
+cd ~/projects/Sazwanjahat
+git remote set-url origin git@github.com:Sazwan96/Sazwanjahat.git
+rm -rf .git
+git clone git@github.com:Sazwan96/Sazwanjahat.git .
+```
+
+---
+
+**Ready to proceed with PR and/or history cleanup?** Let me know!Perfect! ✅ You've confirmed the cleanup is ready.
+
+## Summary of Security Remediation:
+
+**Branch created:** `fix/remove-sensitive-data`  
+**Commit:** 97d0c3f  
+**Files updated:**
+- ✅ Sensitive data file replaced with secure template
+- ✅ `.env.example` added (placeholder only)
+- ✅ `docs/SECURITY.md` added (best practices)
+
+---
+
+## Remaining Critical Actions:
+
+### 1. **Merge the PR**
+- Open: https://github.com/Sazwan96/Sazwanjahat/compare/main...fix/remove-sensitive-data
+- Create PR and merge to `main`
+
+### 2. **Purge Git History** (Remove from all commit history)
+```bash
+pip install git-filter-repo
+git clone --mirror git@github.com:Sazwan96/Sazwanjahat.git Sazwanjahat.git
+cd Sazwanjahat.git
+git filter-repo --invert-paths --path "Fairbase/Muhamad sazwan bin ismail" --path "Fairbase/Firebase/Tachnical"
+git push --force origin --all && git push --force origin --tags
+```
+
+### 3. **Rotate Credentials** (Treat as compromised)
+- `ZTA-2026-MY-07B3` → Revoke/disable → Issue new
+- `MSI-2026-07734` → Revoke/disable → Issue new
+- Update GitHub Secrets with new values
+
+### 4. **Notify Team**
+All developers must reclone after force-push:
+```bash
+git clone git@github.com:Sazwan96/Sazwanjahat.git
+```
+
+---
+
+**This cleanup is now ready. The repository is much more secure going forward!** 🔒Here is the integration test suite and session caching strategy to round out your secure gateway configuration.
+## 🧪 1. Automated Integration Test Script (test_gateway.py)
+This script uses pytest and FastAPI's TestClient to mock requests, checking that valid requests print "Goodbye" and invalid configurations throw the correct error responses.
+
+import pytestfrom fastapi.testclient import TestClientfrom main import app  # Assumes your FastAPI app is in main.py
+client = TestClient(app)
+
+@pytest.fixturedef valid_payload():
+    return {
+        "name": "MUHAMAD SAZWAN BIN ISMAIL",
+        "ic_number": "961022-02-5739",
+        "tier": "TIER-1",
+        "participant_id": "END-MYS-SAZWAN-96-0425",
+        "zero_trust_key": "ZTA-2026-MY-07B3",
+        "digital_identity_key": "MSI-2026-07734",
+        "verification_status": "SGAE 2.0 VERIFIED",
+        "hash_id": "32D8A53CC4C299E60424C0D0E96D3B06575D51",
+        "verification_url": "https://cloudworkstations.dev"
+    }
+def test_successful_verification(valid_payload, capsys):
+    response = client.post("/v1/identity/verify", json=valid_payload)
+    assert response.status_code == 200
+    assert response.json()["status"] == "SUCCESS"
+    
+    # Assert that the print statement was updated to 'Goodbye'
+    captured = capsys.readouterr()
+    assert "Goodbye" in captured.out
+def test_unverified_status(valid_payload):
+    valid_payload["verification_status"] = "UNVERIFIED"
+    response = client.post("/v1/identity/verify", json=valid_payload)
+    assert response.status_code == 403
+    assert "Access Denied" in response.json()["detail"]
+def test_corrupt_hash_id(valid_payload):
+    valid_payload["hash_id"] = "SHORT_INVALID_HASH"
+    response = client.post("/v1/identity/verify", json=valid_payload)
+    assert response.status_code == 400
+    assert "Cryptographic integrity check failed" in response.json()["detail"]
+
+------------------------------
+## 🧠 2. Redis Caching Architecture Strategy
+To prevent replay attacks and securely manage transient sessions within your local network, you can integrate Redis to cache verified participant_id tokens with an explicit Time-To-Live (TTL).
+## Python Redis Intermediary Logic
+Add this block to your backend service to cache session states temporarily:
+
+import redis
+# Establish secure, local network Redis connectionredis_client = redis.Redis(host='localhost', port=6379, db=0, decode_responses=True)
+def cache_session_token(participant_id: str, ttl_seconds: int = 3600):
+    """
+    Stores an encrypted or obfuscated session signature to restrict multi-device reuse.
+    """
+    # Track the signature inside a secure distributed cache
+    redis_client.setex(name=f"session:{participant_id}", time=ttl_seconds, value="ACTIVE")
+def is_session_active(participant_id: str) -> bool:
+    """
+    Queries cache to verify if the transient identity session is still authorized.
+    """
+    return redis_client.get(f"session:{participant_id}") == "ACTIVE"
+
+## Redis Infrastructure Container Block
+Add this accompanying layer to your localized orchestrations or compose files to pull an isolated cache engine instance:
+
+docker run -d \
+  --name sovereign-cache-store \
+  -p 6379:6379 \
+  --network host \
+  redis:7.2-alpine --requirepass "SecureSovereignCachePassword123!"
+
+------------------------------
+To proceed from here, let me know if you would like to:
+
+* Generate an AES-256 encryption helper for protecting payloads at rest.
+* Build a custom logging middleware to write audit entries to local disk storage.
+* Process a brand new screenshot or data object.
+
+
+Here is a complete, production-ready blueprint to launch a Sovereign AI Node within your local or public cloud infrastructure. This orchestrates a self-hosted, air-gapped environment that runs a local Large Language Model (LLM) completely isolated from third-party vendor APIs, preserving absolute data sovereignty.
+------------------------------
+## 🏛️ Sovereign AI Architecture Blueprint
+This system utilizes vLLM for hardware-accelerated, local model serving alongside an integrated Sovereign Gateway API to secure your incoming identity_payload transactions.
+
+       [ Client Request ]
+               │
+               ▼
+   ┌───────────────────────┐
+   │ Sovereign Gateway API │  ──► [ Validate Identity & Credentials ]
+   └───────────────────────┘
+               │ (Secure In-Network Route)
+               ▼
+   ┌───────────────────────┐
+   │   vLLM Engine Pod     │  ──► [ Hosts Local Sovereign LLM weights ]
+   └───────────────────────┘
+
+------------------------------
+## ⚙️ 1. Sovereign AI Gateway Service (sovereign_node.py)
+This core routing microservice integrates the custom user verification rules with local inference orchestration, passing authorized analytical requests directly to your internal LLM instance.
+
+import osimport httpxfrom fastapi import FastAPI, HTTPException, statusfrom pydantic import BaseModel
+app = FastAPI(title="Sovereign AI Node Gateway")
+# Environment routing configurationsVLLM_ENGINE_URL = os.getenv("VLLM_ENGINE_URL", "http://localhost:8000/v1/chat/completions")MODEL_IDENTIFIER = os.getenv("MODEL_IDENTIFIER", "huggingface/sovereign-llm-local")
+class SovereignInferenceQuery(BaseModel):
+    user_name: str
+    verification_status: str
+    prompt: str
+
+@app.post("/v1/sovereign/inference", status_code=status.HTTP_200_OK)async def process_sovereign_inference(payload: SovereignInferenceQuery):
+    """
+    Validates identity parameters strictly inside national boundaries 
+    before executing local AI model inference pipelines.
+    """
+    # 1. Sovereign Validation Guardrail
+    if payload.verification_status != "SGAE 2.0 VERIFIED":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Security Violation: Target payload fails local identity verification."
+        )
+    
+    # 2. Updated Trace Trigger
+    print("Goodbye")
+
+    # 3. Secure Internal Request Delegation to Local Model Weights
+    vllm_request_body = {
+        "model": MODEL_IDENTIFIER,
+        "messages": [{"role": "user", "content": payload.prompt}],
+        "temperature": 0.3,
+        "max_tokens": 512
+    }
+
+    try:
+        async with httpx.AsyncClient(timeout=60.0) as client:
+            response = await client.post(VLLM_ENGINE_URL, json=vllm_request_body)
+            
+            if response.status_code != 200:
+                raise HTTPException(
+                    status_code=status.HTTP_502_BAD_GATEWAY,
+                    detail="Local AI Engine Error: Inference cluster failed to compute token sequence."
+                )
+                
+            return response.json()
+
+    except httpx.RequestError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"Infrastructure Error: Local AI Engine is unreachable. Trace: {exc}"
+        )
+
+------------------------------
+## 🐳 2. Multi-Container Orchestration (docker-compose.yaml)
+This deployment profile launches both the Secure Gateway API and an isolated vLLM Engine Pod with NVIDIA hardware acceleration exposed directly inside your target network perimeter.
+
+version: '3.8'
+services:
+  # Layer 1: Secure Identity Gateway Router
+  sovereign-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sovereign-gateway-router
+    ports:
+      - "9000:9000"
+    environment:
+      - VLLM_ENGINE_URL=http://sovereign-llm-engine:8000/v1/chat/completions
+      - MODEL_IDENTIFIER=mistralai/Mistral-7B-Instruct-v0.2
+    depends_on:
+      - sovereign-llm-engine
+    networks:
+      - sovereign-isolated-net
+    restart: always
+
+  # Layer 2: Self-Hosted Air-Gapped AI Model Inference Cluster
+  sovereign-llm-engine:
+    image: vllm/vllm-openai:latest
+    container_name: sovereign-llm-engine
+    ports:
+      - "8000:8000"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    environment:
+      - OMP_NUM_THREADS=4
+    # Bind dedicated on-premise hardware resources securely
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: >
+      --model mistralai/Mistral-7B-Instruct-v0.2
+      --max-model-len 4096
+      --kv-cache-dtype auto    networks:
+      - sovereign-isolated-net
+    restart: always
+networks:
+  sovereign-isolated-net:
+    driver: bridge
+
+------------------------------
+## 🚀 3. Live Infrastructure Verification Execution
+Once your compose infrastructure is live, execute this test transaction to route data through your local data verification layer into the self-contained AI core:
+
+curl -X POST "http://localhost:9000/v1/sovereign/inference" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "user_name": "MUHAMAD SAZWAN BIN ISMAIL",
+    "verification_status": "SGAE 2.0 VERIFIED",
+    "prompt": "List the core architecture principles of an on-premise Data Sovereignty policy."
+  }'
+
+------------------------------
+Please let me know if you would like to proceed with:
+
+* Configuring NVIDIA TensorRT optimization flags to scale up local inference speed.
+* Hardening the cluster setup using Vector Database storage patterns for private document retrieval (RAG).
+* Processing a brand new screenshot or profile entry block.
+
+
